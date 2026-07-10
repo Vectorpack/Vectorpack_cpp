@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 4.0)
 project("Vectorpack" CXX)
 set(exec_name "vectorpack")
 set(lib_name "Vectorpack")
@@ -21,7 +21,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Build options
 option(include_algorithms "Include packing algorithms in the vectorpack library" ON)
-option(build_executable "Build the vectorpack executable" OFF)
+option(build_executable "Build the vectorpack executable" ON)
 
 # Algorithms are required in the executable
 if (build_executable AND NOT include_algorithms)
