@@ -254,7 +254,7 @@ int AlgoBinCentric::solveInstance(int hint_nb_bins)
         // For each item, if it is feasible, compute its score
         for(auto curr_item_it = first_item_it; curr_item_it != end_items_it; ++curr_item_it)
         {
-            if (curr_bin->doesItemFit((*curr_item_it)->getSizes()))
+            if (checkItemToBin(*curr_item_it, curr_bin))
             {
                 float score = computeItemBinScore((*curr_item_it), curr_bin);
                 if (score > max_score_val)

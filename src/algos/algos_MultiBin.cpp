@@ -138,7 +138,7 @@ bool AlgoPairing::packItems(BinList::iterator start_bin_it)
             // For each bin
             for(auto curr_bin_it = start_bin_it; curr_bin_it != end_bins_it; ++curr_bin_it)
             {
-                if ((*curr_bin_it)->doesItemFit((*curr_item_it)->getSizes()))
+                if (checkItemToBin(*curr_item_it, *curr_bin_it))
                 {
                     float score;
                     if (!store_scores)
