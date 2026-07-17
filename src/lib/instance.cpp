@@ -14,9 +14,10 @@ auto RANDOM_SEED = 23; // For deterministic shuffles
 Instance::Instance(const std::string instance_name,
                    const std::string& filename,
                    const bool shuffle_items,
-                   const bool with_conflicts):
+                   bool with_conflicts):
     name(instance_name),
-    items_shuffled(shuffle_items)
+    items_shuffled(shuffle_items),
+    with_conflicts(with_conflicts)
 {
     ifstream ifile(filename.c_str());
     if(!ifile.is_open())
@@ -47,6 +48,9 @@ Instance::Instance(const std::string instance_name,
 
         // Retrieve the item list
         item_list.reserve(this->nb_items);
+        
+        // Resize the adjacency vector
+        adjacency_list.resize(nb_items);
 
         // For each row create one Item
         for(int internal_id = 0; internal_id < this->nb_items; internal_id++)
