@@ -54,7 +54,7 @@ Instance::Instance(const std::string instance_name,
             getline(ifile, line);
             SizeList sizes;
             FloatList norm_sizes;
-            retrieveSizeLists(line, this->capacity_list, sizes, norm_sizes);
+            retrieveSizeLists(this, line, sizes, norm_sizes, internal_id, with_conflicts);
 
             if (sizes.size() != this->dimensions)
             {
@@ -146,23 +146,37 @@ SizeList vectorpack::retrieveCapacityList(std::string resource_str)
     return vect;
 }
 
-void vectorpack::retrieveSizeLists(std::string resource_str, SizeList& capacity_list,
-                       SizeList& sizes, FloatList& norm_sizes)
+void vectorpack::retrieveSizeLists(Instance* instance, std::string resource_str,
+                       SizeList& sizes, FloatList& norm_sizes, int item_id, bool with_conflicts)
 {
     int val;
     std::string str_val;
     std::istringstream splitStream(resource_str);
 
-    int d = (int)capacity_list.size();
+    int d = (int)instance->capacity_list.size();
     sizes.reserve(d);
     norm_sizes.reserve(d);
 
-    int i = 0;
-    while(std::getline(splitStream, str_val, ' ') && (i < d))
+    int value;
+    // Read sizes
+    for (int i = 0; i < d; i++) {
+        splitStream >> value;
+
+        sizes.push_back(value);
+        norm_sizes.push_back((float)value / (float)instance->capacity_list[i]);
+    }
+
+    // Omit bi
+    splitStream >> value;
+
+    // Read list of conflicts if with_conflicts is true
+    if (with_conflicts) 
     {
-        val = std::stoi(str_val);
-        sizes.push_back(val);
-        norm_sizes.push_back((float)val / (float)capacity_list[i]);
-        i++;
+        int conflict_id;
+        while (splitStream >> conflict_id) 
+        {
+            instance->adjacency_list.at(item_id).push_back(conflict_id);
+            instance->adjacency_list.at(conflict_id).push_back(item_id); // For conflicts symmetry
+        }
     }
 }

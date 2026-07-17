@@ -24,7 +24,8 @@ public:
     const bool getItemsShuffled() const;
     const bool getWithConflicts() const;
     const std::vector<std::vector<int>>& getAdjacencyList() const;
-
+    friend void retrieveSizeLists(Instance* instance, std::string resource_str, SizeList& sizes, 
+                                    FloatList& norm_sizes, int item_id, bool with_conflicts);
 private:
     const std::string name;    // The instance name
     const bool items_shuffled; // Whether the items were shuffled
@@ -38,8 +39,8 @@ private:
 };
 
 SizeList retrieveCapacityList(std::string resource_str);
-void retrieveSizeLists(std::string resource_str, SizeList& capacity_list,
-                       SizeList& sizes, FloatList& norm_sizes);
+void retrieveSizeLists(Instance* instance, std::string resource_str, SizeList& sizes,
+                        FloatList& norm_sizes, int item_id, bool with_conflicts);
 
 } // namespace vectorpack
 #endif // VECTORPACK_INSTANCE_HPP
