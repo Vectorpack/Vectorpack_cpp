@@ -36,6 +36,8 @@ void show_usage(std::string prog_name)
               << "\t--order-bins-output: Outputs bins in their order of creation\n"
               << "\t--offset-item-ids: Makes item identifiers start at 1 instead of 0 in the output\n"
               << "\t--no-shuffle: Disables shuffling of items during loading of the instance\n"
+              << "\t--with-conflicts: Takes into account explicit conflicts between items (for BPPC instances)\n"
+              << "\t-h, --help: Shows this help message\n"
               << std::endl;
 }
 
@@ -101,7 +103,7 @@ int main(int argc, char** argv)
         }
         else
         {
-            std::cerr << "Unknow option: " << arg << std::endl;
+            std::cerr << "Unknown option: " << arg << std::endl;
             return 1;
         }
     }
