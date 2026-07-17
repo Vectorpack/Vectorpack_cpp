@@ -34,6 +34,7 @@ public:
 protected:
     virtual Bin* createNewBin(); // Open a new empty bin
     virtual bool checkItemToBin(Item* item, Bin* bin) const;
+    virtual bool doesItemConflict(Item* item, const AllocList& allocated_items) const;
     virtual void addItemToBin(Item* item, Bin* bin);
 
 protected:
