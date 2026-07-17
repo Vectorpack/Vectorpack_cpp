@@ -22,12 +22,17 @@ public:
     const SizeList& getBinCapacities() const;
     const ItemList& getItems() const;
     const bool getItemsShuffled() const;
+    const bool getWithConflicts() const;
+    const std::vector<std::vector<int>>& getAdjacencyList() const;
+
 private:
     const std::string name;    // The instance name
     const bool items_shuffled; // Whether the items were shuffled
     int nb_items;              // The number of items
     int dimensions;            // The number of dimensions
+    bool with_conflicts;       // Whether to take conflict constraints into consideration
 
+    std::vector<std::vector<int>> adjacency_list; // Adjacency lists for explicit conflicts of BPPC instances
     SizeList capacity_list;// The list of bin capacities
     ItemList item_list;   // The list of Items of this instance
 };

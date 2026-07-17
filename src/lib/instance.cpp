@@ -121,6 +121,15 @@ const bool Instance::getItemsShuffled() const
     return items_shuffled;
 }
 
+const bool Instance::getWithConflicts() const 
+{
+    return with_conflicts;
+}
+
+const std::vector<std::vector<int>>& Instance::getAdjacencyList() const
+{
+    return adjacency_list;
+}
 
 SizeList vectorpack::retrieveCapacityList(std::string resource_str)
 {
