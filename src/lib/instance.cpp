@@ -13,7 +13,8 @@ auto RANDOM_SEED = 23; // For deterministic shuffles
 
 Instance::Instance(const std::string instance_name,
                    const std::string& filename,
-                   const bool shuffle_items):
+                   const bool shuffle_items,
+                   const bool with_conflicts):
     name(instance_name),
     items_shuffled(shuffle_items)
 {

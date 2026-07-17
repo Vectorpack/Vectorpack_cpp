@@ -57,6 +57,8 @@ int main(int argc, char** argv)
     bool offset_item_ids = false;
     bool shuffle_items = true;
 
+    bool with_conflicts = false;
+
     // Parsing options from CLI greatly inspired by
     // https://cplusplus.com/articles/DEN36Up4/
     for (int i = 3; i < argc; ++i)
@@ -93,6 +95,10 @@ int main(int argc, char** argv)
         {
             shuffle_items = false;
         }
+        else if (arg == "--with-conflicts")
+        {
+            with_conflicts = true;
+        }
         else
         {
             std::cerr << "Unknow option: " << arg << std::endl;
@@ -101,7 +107,7 @@ int main(int argc, char** argv)
     }
     // End of parsing options
 
-    Instance inst(instance_name, instance_file, shuffle_items);
+    Instance inst(instance_name, instance_file, shuffle_items, with_conflicts);
 
     //time_point<high_resolution_clock> start;
     //time_point<high_resolution_clock> stop;

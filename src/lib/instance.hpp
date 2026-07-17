@@ -11,7 +11,8 @@ class Instance
 public:
     Instance(const std::string instance_name,
              const std::string& filename,
-             const bool shuffle_items = true);
+             const bool shuffle_items = true,
+             const bool with_conflicts = false);
 
     virtual ~Instance();
 
