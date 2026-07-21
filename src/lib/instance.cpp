@@ -50,7 +50,10 @@ Instance::Instance(const std::string instance_name,
         item_list.reserve(this->nb_items);
         
         // Resize the adjacency vector
-        adjacency_list.resize(nb_items);
+        if (with_conflicts)
+        {
+            adjacency_list.resize(nb_items);
+        }
 
         // For each row create one Item
         for(int internal_id = 0; internal_id < this->nb_items; internal_id++)
@@ -163,14 +166,14 @@ void vectorpack::retrieveSizeLists(Instance* instance, std::string resource_str,
 
     int value;
     // Read sizes
-    for (int i = 0; i < d; i++) {
+    for (int i = 0; (i < d) and (splitStream.good()); i++) {
         splitStream >> value;
 
         sizes.push_back(value);
         norm_sizes.push_back((float)value / (float)instance->capacity_list[i]);
     }
 
-    // Omit bi
+    // Omit b_i value (the multiplicity value for CSP problems)
     splitStream >> value;
 
     // Read list of conflicts if with_conflicts is true
