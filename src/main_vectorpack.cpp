@@ -36,6 +36,8 @@ void show_usage(std::string prog_name)
               << "\t--order-bins-output: Outputs bins in their order of creation\n"
               << "\t--offset-item-ids: Makes item identifiers start at 1 instead of 0 in the output\n"
               << "\t--no-shuffle: Disables shuffling of items during loading of the instance\n"
+              << "\t--with-conflicts: Takes into account explicit conflicts between items (for BPPC instances)\n"
+              << "\t-h, --help: Shows this help message\n"
               << std::endl;
 }
 
@@ -56,6 +58,8 @@ int main(int argc, char** argv)
     bool order_bins_output = false;
     bool offset_item_ids = false;
     bool shuffle_items = true;
+
+    bool with_conflicts = false;
 
     // Parsing options from CLI greatly inspired by
     // https://cplusplus.com/articles/DEN36Up4/
@@ -93,15 +97,19 @@ int main(int argc, char** argv)
         {
             shuffle_items = false;
         }
+        else if (arg == "--with-conflicts")
+        {
+            with_conflicts = true;
+        }
         else
         {
-            std::cerr << "Unknow option: " << arg << std::endl;
+            std::cerr << "Unknown option: " << arg << std::endl;
             return 1;
         }
     }
     // End of parsing options
 
-    Instance inst(instance_name, instance_file, shuffle_items);
+    Instance inst(instance_name, instance_file, shuffle_items, with_conflicts);
 
     //time_point<high_resolution_clock> start;
     //time_point<high_resolution_clock> stop;

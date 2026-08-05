@@ -138,7 +138,22 @@ Bin* BaseAlgo::createNewBin()
 
 bool BaseAlgo::checkItemToBin(Item* item, Bin* bin) const
 {
-    return (bin->doesItemFit(item->getSizes()));
+    if (!instance.getWithConflicts())
+        return bin->doesItemFit(item->getSizes());
+    else
+        return (bin->doesItemFit(item->getSizes())
+                && !doesItemConflict(item, bin->getAllocList()));
+}
+
+bool BaseAlgo::doesItemConflict(Item* item, const AllocList& allocated_items) const
+{
+    const auto& conflicts = instance.getAdjacencyList().at(item->getId());
+
+    for (int conflict_id : conflicts)
+        if (std::find(allocated_items.begin(), allocated_items.end(), conflict_id) != allocated_items.end())
+            return true;
+
+    return false;
 }
 
 void BaseAlgo::addItemToBin(Item* item, Bin* bin)
