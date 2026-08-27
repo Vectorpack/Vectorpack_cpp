@@ -166,7 +166,7 @@ void vectorpack::retrieveSizeLists(Instance* instance, std::string resource_str,
 
     int value;
     // Read sizes
-    for (int i = 0; (i < d) and (splitStream.good()); i++) {
+    for (int i = 0; (i < d) && (splitStream.good()); i++) {
         splitStream >> value;
 
         sizes.push_back(value);
